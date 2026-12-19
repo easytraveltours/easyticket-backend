@@ -22,6 +22,8 @@ class SettingController extends Controller
         $settings['logo_url'] = ($logoPath && Storage::disk('public')->exists($logoPath))
             ? Storage::disk('public')->url($logoPath)
             : null;
+        $faviconPath = SiteSetting::get('favicon_path');
+        $settings['favicon_url'] = $faviconPath && Storage::disk('public')->exists($faviconPath) ? Storage::disk('public')->url($faviconPath) : '/favicon.ico';
 
         $heroImagePath = SiteSetting::get('hero_image_path');
         $settings['hero_image_url'] = ($heroImagePath && Storage::disk('public')->exists($heroImagePath))
@@ -204,6 +206,26 @@ class SettingController extends Controller
         return response()->json([
             'message' => 'Website logo removed and reset to default.',
         ]);
+    }
+
+    public function uploadFavicon(Request $request): JsonResponse
+    {
+        $request->validate(['favicon' => 'required|file|mimes:ico,png,svg|max:1024']);
+        $old = SiteSetting::get('favicon_path');
+        if ($old && Storage::disk('public')->exists($old)) Storage::disk('public')->delete($old);
+        $path = $request->file('favicon')->store('branding', 'public');
+        SiteSetting::set('favicon_path', $path, 'Website browser favicon');
+        ActivityLogService::log($request->user(), 'FAVICON_UPDATED', 'SETTING', 'site_favicon', 'Updated website favicon');
+        return response()->json(['message' => 'Website favicon updated.', 'data' => ['favicon_url' => Storage::disk('public')->url($path)]]);
+    }
+
+    public function deleteFavicon(Request $request): JsonResponse
+    {
+        $path = SiteSetting::get('favicon_path');
+        if ($path && Storage::disk('public')->exists($path)) Storage::disk('public')->delete($path);
+        SiteSetting::where('key', 'favicon_path')->delete();
+        ActivityLogService::log($request->user(), 'FAVICON_DELETED', 'SETTING', 'site_favicon', 'Reset website favicon');
+        return response()->json(['message' => 'Website favicon reset.', 'data' => ['favicon_url' => '/favicon.ico']]);
     }
 
     /**

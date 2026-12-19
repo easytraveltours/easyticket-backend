@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Mail\BookingActivatedNotification;
 use App\Http\Requests\Admin\VerifyPaymentRequest;
 use App\Http\Resources\BookingResource;
 use App\Models\Booking;
@@ -12,6 +13,8 @@ use App\Services\NotificationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
 
 class PaymentController extends Controller
 {
@@ -104,6 +107,15 @@ class PaymentController extends Controller
                     "Payment approved. PNR issued: {$confirmedPnr}, eTicket: {$eTicket}"
                 );
             });
+
+            $booking = $booking->fresh(['ticket', 'agent']);
+            if ($booking->agent?->email) {
+                try {
+                    Mail::to($booking->agent->email)->send(new BookingActivatedNotification($booking));
+                } catch (\\Throwable $e) {
+                    Log::error('Booking activation email failed.', ['booking_id' => $booking->id, 'recipient' => $booking->agent->email, 'error' => $e->getMessage()]);
+                }
+            }
 
             return response()->json([
                 'message' => "Booking {$booking->booking_code} approved and e-Ticket issued successfully.",
