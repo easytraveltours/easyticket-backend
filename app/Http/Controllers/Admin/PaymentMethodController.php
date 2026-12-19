@@ -7,6 +7,7 @@ use App\Http\Resources\PaymentMethodResource;
 use App\Models\PaymentMethod;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class PaymentMethodController extends Controller
 {
@@ -37,8 +38,10 @@ class PaymentMethodController extends Controller
             'instructions' => ['nullable', 'string'],
             'is_active' => ['nullable', 'boolean'],
             'display_order' => ['nullable', 'integer'],
+            'bank_logo' => ['nullable', 'file', 'mimes:png,jpg,jpeg,webp,svg', 'max:2048'],
         ]);
-
+        unset($validated['bank_logo']);
+        if ($request->hasFile('bank_logo')) $validated['logo_path'] = $request->file('bank_logo')->store('bank-logos', 'public');
         $method = PaymentMethod::create($validated);
 
         return response()->json([
@@ -64,8 +67,14 @@ class PaymentMethodController extends Controller
             'instructions' => ['nullable', 'string'],
             'is_active' => ['sometimes', 'boolean'],
             'display_order' => ['nullable', 'integer'],
+            'bank_logo' => ['nullable', 'file', 'mimes:png,jpg,jpeg,webp,svg', 'max:2048'],
         ]);
-
+        unset($validated['bank_logo']);
+        if ($request->hasFile('bank_logo')) {
+            $old = $method->logo_path;
+            $validated['logo_path'] = $request->file('bank_logo')->store('bank-logos', 'public');
+            if ($old && Storage::disk('public')->exists($old)) Storage::disk('public')->delete($old);
+        }
         $method->update($validated);
 
         return response()->json([

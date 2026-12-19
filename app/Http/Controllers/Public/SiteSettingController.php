@@ -9,6 +9,13 @@ use Illuminate\Support\Facades\Storage;
 
 class SiteSettingController extends Controller
 {
+    public function favicon()
+    {
+        $path = SiteSetting::get('favicon_path');
+        if (!$path || !Storage::disk('public')->exists($path)) return redirect('/favicon.ico');
+        return response()->file(Storage::disk('public')->path($path));
+    }
+
     /**
      * Get public-facing site settings (hero image, site name, etc.)
      */
@@ -44,6 +51,7 @@ class SiteSettingController extends Controller
             'data' => [
                 'site_name' => SiteSetting::get('site_name', 'EasyTicket Pakistan'),
                 'logo_url' => $logoUrl,
+                'favicon_url' => SiteSetting::get('favicon_path') && Storage::disk('public')->exists(SiteSetting::get('favicon_path')) ? Storage::disk('public')->url(SiteSetting::get('favicon_path')) : '/favicon.ico',
                 'hero_image_url' => $heroImageUrl,
                 'hero_headline' => SiteSetting::get('hero_headline'),
                 'hero_subheadline' => SiteSetting::get('hero_subheadline'),

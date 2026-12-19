@@ -31,6 +31,7 @@ Route::get('/flights/{id}', [PublicApi\FlightSearchController::class, 'show']);
 Route::get('/airports/search', [PublicApi\AirportController::class, 'search']);
 Route::get('/inventory/stats', [PublicApi\InventoryController::class, 'stats']);
 Route::get('/site-settings', PublicApi\SiteSettingController::class);
+Route::get('/site-settings/favicon', [PublicApi\SiteSettingController::class, 'favicon']);
 Route::get('/featured-destinations', [Admin\DestinationController::class, 'featuredDestinations']);
 Route::get('/blogs', [PublicApi\BlogController::class, 'index']);
 Route::get('/blogs/featured', [PublicApi\BlogController::class, 'featured']);
@@ -166,6 +167,8 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'role.admin', 'heartbeat'])-
     Route::post('/settings/hero-image', [Admin\SettingController::class, 'uploadHeroImage']);
     Route::delete('/settings/hero-image', [Admin\SettingController::class, 'deleteHeroImage']);
     Route::post('/settings/logo', [Admin\SettingController::class, 'uploadLogo']);
+    Route::post('/settings/favicon', [Admin\SettingController::class, 'uploadFavicon']);
+    Route::delete('/settings/favicon', [Admin\SettingController::class, 'deleteFavicon']);
     Route::delete('/settings/logo', [Admin\SettingController::class, 'deleteLogo']);
     Route::post('/settings/about-image', [Admin\SettingController::class, 'uploadAboutImage']);
     Route::delete('/settings/about-image', [Admin\SettingController::class, 'deleteAboutImage']);

@@ -16,6 +16,7 @@ class PaymentMethod extends Model
         'iban',
         'bank_name',
         'branch_code',
+        'logo_path',
         'instructions',
         'is_active',
         'display_order',
