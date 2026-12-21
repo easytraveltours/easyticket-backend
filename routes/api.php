@@ -26,11 +26,13 @@ Route::prefix('auth')->group(function () {
 | Public Routes
 |--------------------------------------------------------------------------
 */
-Route::post('/mcp', PublicApi\McpController::class);\nRoute::get('/flights', [PublicApi\FlightSearchController::class, 'index']);
+Route::post('/mcp', PublicApi\McpController::class);
+Route::get('/flights', [PublicApi\FlightSearchController::class, 'index']);
 Route::get('/flights/{id}', [PublicApi\FlightSearchController::class, 'show']);
 Route::get('/airports/search', [PublicApi\AirportController::class, 'search']);
 Route::get('/inventory/stats', [PublicApi\InventoryController::class, 'stats']);
 Route::get('/site-settings', PublicApi\SiteSettingController::class);
+Route::get('/site-settings/logo', [PublicApi\SiteSettingController::class, 'logo']);
 Route::get('/site-settings/favicon', [PublicApi\SiteSettingController::class, 'favicon']);
 Route::get('/featured-destinations', [Admin\DestinationController::class, 'featuredDestinations']);
 Route::get('/blogs', [PublicApi\BlogController::class, 'index']);
