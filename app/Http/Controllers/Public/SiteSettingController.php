@@ -9,6 +9,18 @@ use Illuminate\Support\Facades\Storage;
 
 class SiteSettingController extends Controller
 {
+    public function logo()
+    {
+        $path = SiteSetting::get('logo_path');
+        if (!$path || !Storage::disk('public')->exists($path)) {
+            abort(404);
+        }
+
+        return response()->file(Storage::disk('public')->path($path), [
+            'Cache-Control' => 'public, max-age=300',
+        ]);
+    }
+
     public function favicon()
     {
         $path = SiteSetting::get('favicon_path');
@@ -32,7 +44,7 @@ class SiteSettingController extends Controller
         $logoUrl = null;
 
         if ($logoPath && Storage::disk('public')->exists($logoPath)) {
-            $logoUrl = Storage::disk('public')->url($logoPath);
+            $logoUrl = url('/api/site-settings/logo');
         }
 
         $aboutImagePath = SiteSetting::get('about_image_path');
