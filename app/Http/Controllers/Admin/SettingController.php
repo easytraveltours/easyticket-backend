@@ -20,7 +20,7 @@ class SettingController extends Controller
 
         $logoPath = SiteSetting::get('logo_path');
         $settings['logo_url'] = ($logoPath && Storage::disk('public')->exists($logoPath))
-            ? Storage::disk('public')->url($logoPath)
+            ? url('/api/site-settings/logo')
             : null;
         $faviconPath = SiteSetting::get('favicon_path');
         $settings['favicon_url'] = $faviconPath && Storage::disk('public')->exists($faviconPath) ? Storage::disk('public')->url($faviconPath) : '/favicon.ico';
@@ -175,7 +175,7 @@ class SettingController extends Controller
         return response()->json([
             'message' => 'Website logo updated successfully.',
             'data' => [
-                'logo_url' => Storage::disk('public')->url($path),
+                'logo_url' => url('/api/site-settings/logo'),
             ],
         ]);
     }
