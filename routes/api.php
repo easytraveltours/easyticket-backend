@@ -26,7 +26,7 @@ Route::prefix('auth')->group(function () {
 | Public Routes
 |--------------------------------------------------------------------------
 */
-Route::get('/flights', [PublicApi\FlightSearchController::class, 'index']);
+Route::post('/mcp', PublicApi\McpController::class);\nRoute::get('/flights', [PublicApi\FlightSearchController::class, 'index']);
 Route::get('/flights/{id}', [PublicApi\FlightSearchController::class, 'show']);
 Route::get('/airports/search', [PublicApi\AirportController::class, 'search']);
 Route::get('/inventory/stats', [PublicApi\InventoryController::class, 'stats']);
