@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -13,7 +12,7 @@ class McpController extends Controller
 
     private function toolDefinitions(): array
     {
-        $emptySchema = ['type' => 'object', 'properties' => new \\stdClass(), 'additionalProperties' => false];
+        $emptySchema = ['type' => 'object', 'properties' => new \stdClass(), 'additionalProperties' => false];
 
         return [
             ['name' => 'get_company_information', 'description' => 'Get EasyTicket Pakistan public company contact information and business address.', 'inputSchema' => $emptySchema],
