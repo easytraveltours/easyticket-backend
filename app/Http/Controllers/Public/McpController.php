@@ -5,25 +5,31 @@ namespace App\Http\Controllers\Public;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 class McpController extends Controller
 {
     private const SERVER_INFO = ['name' => 'easyticket-pakistan', 'title' => 'EasyTicket Pakistan', 'version' => '1.0.0'];
 
-    private const TOOLS = [
-        ['name' => 'get_company_information', 'description' => 'Get EasyTicket Pakistan public company contact information and business address.', 'inputSchema' => ['type' => 'object', 'properties' => new \stdClass(), 'additionalProperties' => false]],
-        ['name' => 'list_public_pages', 'description' => 'List public EasyTicket website pages and their URLs.', 'inputSchema' => ['type' => 'object', 'properties' => new \stdClass(), 'additionalProperties' => false]],
-        ['name' => 'get_flight_search_url', 'description' => 'Get the public EasyTicket flight search page URL. This tool does not search live fares or create bookings.', 'inputSchema' => ['type' => 'object', 'properties' => new \stdClass(), 'additionalProperties' => false]],
-    ];
+    private function toolDefinitions(): array
+    {
+        $emptySchema = ['type' => 'object', 'properties' => new \\stdClass(), 'additionalProperties' => false];
 
-    public function __invoke(Request $request): JsonResponse
+        return [
+            ['name' => 'get_company_information', 'description' => 'Get EasyTicket Pakistan public company contact information and business address.', 'inputSchema' => $emptySchema],
+            ['name' => 'list_public_pages', 'description' => 'List public EasyTicket website pages and their URLs.', 'inputSchema' => $emptySchema],
+            ['name' => 'get_flight_search_url', 'description' => 'Get the public EasyTicket flight search page URL. This tool does not search live fares or create bookings.', 'inputSchema' => $emptySchema],
+        ];
+    }
+
+    public function __invoke(Request $request): Response
     {
         $message = $request->all();
         $id = $message['id'] ?? null;
         $method = $message['method'] ?? '';
 
         if (str_starts_with($method, 'notifications/')) {
-            return response()->json([], 202);
+            return response()->noContent(202);
         }
 
         if ($method === 'initialize') {
@@ -40,7 +46,7 @@ class McpController extends Controller
         }
 
         if ($method === 'tools/list') {
-            return response()->json(['jsonrpc' => '2.0', 'id' => $id, 'result' => ['tools' => self::TOOLS]]);
+            return response()->json(['jsonrpc' => '2.0', 'id' => $id, 'result' => ['tools' => $this->toolDefinitions()]]);
         }
 
         if ($method === 'tools/call') {
@@ -62,7 +68,7 @@ class McpController extends Controller
             };
 
             if ($result === null) {
-                return response()->json(['jsonrpc' => '2.0', 'id' => $id, 'error' => ['code' => -32602, 'message' => 'Unknown tool name.']], 400);
+                return response()->json(['jsonrpc' => '2.0', 'id' => $id, 'error' => ['code' => -32602, 'message' => 'Unknown tool name.']]);
             }
 
             return response()->json(['jsonrpc' => '2.0', 'id' => $id, 'result' => [
@@ -71,6 +77,6 @@ class McpController extends Controller
             ]]);
         }
 
-        return response()->json(['jsonrpc' => '2.0', 'id' => $id, 'error' => ['code' => -32601, 'message' => 'Method not found.']], 404);
+        return response()->json(['jsonrpc' => '2.0', 'id' => $id, 'error' => ['code' => -32601, 'message' => 'Method not found.']]);
     }
 }
