@@ -63,6 +63,9 @@ class SiteSettingController extends Controller
             'data' => [
                 'site_name' => SiteSetting::get('site_name', 'EasyTicket Pakistan'),
                 'logo_url' => $logoUrl,
+                'logo_width' => SiteSetting::get('logo_width', '180'),
+                'logo_height' => SiteSetting::get('logo_height', '44'),
+                'logo_fit' => SiteSetting::get('logo_fit', 'contain'),
                 'favicon_url' => SiteSetting::get('favicon_path') && Storage::disk('public')->exists(SiteSetting::get('favicon_path')) ? Storage::disk('public')->url(SiteSetting::get('favicon_path')) : '/favicon.ico',
                 'hero_image_url' => $heroImageUrl,
                 'hero_headline' => SiteSetting::get('hero_headline'),
