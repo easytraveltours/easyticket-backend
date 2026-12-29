@@ -172,6 +172,7 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'role.admin', 'heartbeat'])-
     // Platform Settings
     Route::get('/settings', [Admin\SettingController::class, 'index']);
     Route::put('/settings', [Admin\SettingController::class, 'update']);
+    Route::post('/settings/clear-cache', [Admin\SettingController::class, 'clearCache']);
     Route::post('/settings/hero-image', [Admin\SettingController::class, 'uploadHeroImage']);
     Route::delete('/settings/hero-image', [Admin\SettingController::class, 'deleteHeroImage']);
     Route::post('/settings/logo', [Admin\SettingController::class, 'uploadLogo']);
