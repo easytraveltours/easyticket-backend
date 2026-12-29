@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\WalletAdjustRequest;
 use App\Http\Resources\UserResource;
+use App\Models\AgencyDocument;
 use App\Models\User;
 use App\Models\WalletTransaction;
 use App\Services\ActivityLogService;
