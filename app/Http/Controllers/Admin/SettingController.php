@@ -75,6 +75,26 @@ class SettingController extends Controller
     }
 
     /**
+     * Clear Laravel application caches from the authenticated admin settings panel.
+     */
+    public function clearCache(Request $request): JsonResponse
+    {
+        Artisan::call('optimize:clear');
+
+        ActivityLogService::log(
+            $request->user(),
+            'APPLICATION_CACHE_CLEARED',
+            'SYSTEM',
+            'application_cache',
+            'Cleared Laravel application caches from admin settings'
+        );
+
+        return response()->json([
+            'message' => 'Application cache cleared successfully.',
+        ]);
+    }
+
+    /**
      * Upload hero background image.
      */
     public function uploadHeroImage(Request $request): JsonResponse
