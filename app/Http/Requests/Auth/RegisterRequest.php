@@ -28,6 +28,11 @@ class RegisterRequest extends FormRequest
             'website' => ['nullable', 'string', 'max:200'],
             'expected_monthly_bookings' => ['nullable', 'string', 'max:50'],
             'years_in_business' => ['nullable', 'string', 'max:20'],
+            'cnic_front' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:10240'],
+            'cnic_back' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:10240'],
+            'business_certificate' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:10240'],
+            'office_photos' => ['nullable', 'array', 'max:5'],
+            'office_photos.*' => ['file', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
         ];
     }
 }
