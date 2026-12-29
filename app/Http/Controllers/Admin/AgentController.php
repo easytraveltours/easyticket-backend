@@ -73,6 +73,13 @@ class AgentController extends Controller
     {
         $admin = $request->user();
         $agent = User::where('role', 'agent')->findOrFail($id);
+        $requiredTypes = ['cnic_front', 'cnic_back', 'business_certificate'];
+        foreach ($requiredTypes as $type) {
+            $verified = AgencyDocument::where('user_id', $agent->id)->where('type', $type)->where('status', 'verified')->exists();
+            if (! $verified) {
+                return response()->json(['message' => "Cannot approve agency: {$type} document is not verified."], 422);
+            }
+        }
 
         $agent->update([
             'status' => 'active',
