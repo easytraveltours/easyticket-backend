@@ -46,7 +46,10 @@ class RegisterController extends Controller
             'is_online' => false,
         ]);
 
-        foreach (['cnic_front', 'cnic_back', 'business_certificate'] as $type) {
+        foreach (['cnic_front', 'cnic_back', 'business_certificate', 'government_license'] as $type) {
+            if (! $request->hasFile($type)) {
+                continue;
+            }
             $file = $request->file($type);
             $path = $file->store('agency-documents/'.$user->id, 'private');
             AgencyDocument::create(['user_id' => $user->id, 'type' => $type, 'original_name' => $file->getClientOriginalName(), 'file_path' => $path, 'status' => 'pending']);

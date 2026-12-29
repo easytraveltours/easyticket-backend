@@ -20,7 +20,7 @@ class AgencyDocumentController extends Controller
     public function store(Request $request): JsonResponse
     {
         $data = $request->validate([
-            'type' => ['required', Rule::in(['cnic_front', 'cnic_back', 'business_certificate', 'office_photo'])],
+            'type' => ['required', Rule::in(['cnic_front', 'cnic_back', 'business_certificate', 'government_license', 'office_photo])],
             'file' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf,webp', 'max:10240'],
         ]);
 
