@@ -63,6 +63,11 @@ class User extends Authenticatable
         return $this->belongsTo(AgentGroup::class, 'group_id');
     }
 
+    public function agencyDocuments(): HasMany
+    {
+        return $this->hasMany(AgencyDocument::class, 'user_id');
+    }
+
     public function bookings(): HasMany
     {
         return $this->hasMany(Booking::class, 'agent_id');

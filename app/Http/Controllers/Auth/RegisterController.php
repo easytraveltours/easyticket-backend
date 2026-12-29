@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Http\Resources\UserResource;
+use App\Models\AgencyDocument;
 use App\Models\AgentGroup;
 use App\Models\User;
 use App\Services\ActivityLogService;
@@ -44,6 +45,16 @@ class RegisterController extends Controller
             'credit_limit' => 0.00,
             'is_online' => false,
         ]);
+
+        foreach (['cnic_front', 'cnic_back', 'business_certificate'] as $type) {
+            $file = $request->file($type);
+            $path = $file->store('agency-documents/'.$user->id, 'private');
+            AgencyDocument::create(['user_id' => $user->id, 'type' => $type, 'original_name' => $file->getClientOriginalName(), 'file_path' => $path, 'status' => 'pending']);
+        }
+        foreach ($request->file('office_photos', []) as $file) {
+            $path = $file->store('agency-documents/'.$user->id, 'private');
+            AgencyDocument::create(['user_id' => $user->id, 'type' => 'office_photo', 'original_name' => $file->getClientOriginalName(), 'file_path' => $path, 'status' => 'pending']);
+        }
 
         NotificationService::notifyAdmins(
             'New Agency Application',
