@@ -8,6 +8,7 @@ use App\Services\ActivityLogService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Artisan;
 
 class SettingController extends Controller
 {
@@ -71,6 +72,26 @@ class SettingController extends Controller
         return response()->json([
             'message' => 'Settings updated successfully.',
             'data' => SiteSetting::all()->pluck('value', 'key'),
+        ]);
+    }
+
+    /**
+     * Clear Laravel application caches from the authenticated admin settings panel.
+     */
+    public function clearCache(Request $request): JsonResponse
+    {
+        Artisan::call('optimize:clear');
+
+        ActivityLogService::log(
+            $request->user(),
+            'APPLICATION_CACHE_CLEARED',
+            'SYSTEM',
+            'application_cache',
+            'Cleared Laravel application caches from admin settings'
+        );
+
+        return response()->json([
+            'message' => 'Application cache cleared successfully.',
         ]);
     }
 
