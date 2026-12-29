@@ -45,6 +45,16 @@ class RegisterController extends Controller
             'is_online' => false,
         ]);
 
+        foreach (['cnic_front', 'cnic_back', 'business_certificate'] as $type) {
+            $file = $request->file($type);
+            $path = $file->store('agency-documents/'.$user->id, 'private');
+            AgencyDocument::create(['user_id' => $user->id, 'type' => $type, 'original_name' => $file->getClientOriginalName(), 'file_path' => $path, 'status' => 'pending']);
+        }
+        foreach ($request->file('office_photos', []) as $file) {
+            $path = $file->store('agency-documents/'.$user->id, 'private');
+            AgencyDocument::create(['user_id' => $user->id, 'type' => 'office_photo', 'original_name' => $file->getClientOriginalName(), 'file_path' => $path, 'status' => 'pending']);
+        }
+
         NotificationService::notifyAdmins(
             'New Agency Application',
             "New agent registration: {$user->company_name} ({$user->name}, {$user->email}). Verification required.",
