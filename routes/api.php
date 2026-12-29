@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin as Admin;
 use App\Http\Controllers\Agent as Agent;
 use App\Http\Controllers\Auth as Auth;
 use App\Http\Controllers\Public as PublicApi;
+use App\Http\Controllers\AgencyDocumentController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -18,6 +19,8 @@ Route::prefix('auth')->group(function () {
     Route::middleware('auth:sanctum')->group(function () {
         Route::post('/logout', Auth\LogoutController::class);
         Route::get('/me', Auth\MeController::class);
+        Route::get('/agency-documents', [AgencyDocumentController::class, 'index']);
+        Route::post('/agency-documents', [AgencyDocumentController::class, 'store']);
     });
 });
 
@@ -89,6 +92,9 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'role.admin', 'heartbeat'])-
     // Agent Management
     Route::get('/agents', [Admin\AgentController::class, 'index']);
     Route::get('/agents/{id}', [Admin\AgentController::class, 'show']);
+    Route::get('/agents/{id}/documents', [AgencyDocumentController::class, 'adminIndex']);
+    Route::get('/agency-documents/{id}/download', [AgencyDocumentController::class, 'download']);
+    Route::post('/agency-documents/{id}/review', [AgencyDocumentController::class, 'review']);
     Route::post('/agents/{id}/approve', [Admin\AgentController::class, 'approve']);
     Route::post('/agents/{id}/reject', [Admin\AgentController::class, 'reject']);
     Route::post('/agents/{id}/suspend', [Admin\AgentController::class, 'suspend']);
