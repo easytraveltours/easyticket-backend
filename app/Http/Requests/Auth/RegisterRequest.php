@@ -31,6 +31,7 @@ class RegisterRequest extends FormRequest
             'cnic_front' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:10240'],
             'cnic_back' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:10240'],
             'business_certificate' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:10240'],
+            'government_license' => ['nullable', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:10240'],
             'office_photos' => ['nullable', 'array', 'max:5'],
             'office_photos.*' => ['file', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
         ];
